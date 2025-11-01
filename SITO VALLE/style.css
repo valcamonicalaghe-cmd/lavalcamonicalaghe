@@ -1,0 +1,395 @@
+/* FONT E COLORI BASE */
+:root {
+  --azzurro: #4fc3f7;
+  --verde: #4caf50;
+  --scuro: #1b1b1b;
+  --chiaro: #f9f9f9;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background-color: var(--chiaro);
+  color: var(--scuro);
+}
+
+/* HEADER */
+header {
+  background: linear-gradient(90deg, var(--azzurro), var(--verde));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+/* NAVIGATION */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.2rem;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* MENU TOGGLE (MOBILE) */
+.menu-toggle {
+  display: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+/* CLAENDARIO */
+.calendar{
+  border-radius: 15px;
+  overflow: hidden; /* questo taglia gli angoli del contenuto */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* opzionale: un tocco di ombra */
+  margin-top: 1.5rem;
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 5rem 2rem;
+  color: white;
+  background: url('immagini/home.jpeg') no-repeat center bottom;
+  background-size: cover;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.4); /* filtro scuro semi-trasparente */
+  z-index: 0; /* sotto il testo */
+}
+
+.hero * {
+  position: relative;
+  z-index: 1; /* testo sopra overlay */
+}
+
+.hero h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.hero p {
+  margin-bottom: 1.5rem;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* BOTTONI */
+.btn {
+  padding: 0.7rem 1.4rem;
+  border-radius: 25px;
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn-green {
+  background-color: var(--verde);
+}
+
+.btn-blue {
+  background-color: var(--azzurro);
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+/* SEZIONI */
+.section {
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.section h2 {
+  color: var(--verde);
+  margin-bottom: 1rem;
+}
+
+/* CARD COMMUNITY */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+  max-width: 250px;
+}
+
+/* --- MOBILE FIX --- */
+@media (max-width: 768px) {
+  .cards {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .card {
+    width: 85%; /* occupa quasi tutta la larghezza */
+    max-width: none; /* rimuove il limite di 250px */
+    text-align: center;
+  }
+}
+
+/* MERCH */
+.merch-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.merch-grid img {
+  border-radius: 10px;
+  width: 100%;
+  height: auto;
+}
+
+.item h4 {
+  margin: 0.5rem 0;
+}
+
+/* === CAROSELLO MERCH CON FRECCE === */
+.merch-carousel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.merch-scroll {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 1rem 0;
+  scrollbar-width: none; /* nasconde la scrollbar */
+}
+
+.merch-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.merch-item {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  flex: 0 0 auto;
+  width: 220px;
+  text-align: center;
+  padding: 1rem;
+  transition: transform 0.3s;
+}
+
+.merch-item:hover {
+  transform: scale(1.05);
+}
+
+.merch-item img {
+  width: 100%;
+  border-radius: 10px;
+  height: auto;
+}
+
+/* Frecce laterali */
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.8);
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+  transition: background 0.3s;
+  color: var(--verde);
+  z-index: 2;
+}
+
+.arrow:hover {
+  background: white;
+}
+
+.arrow.left {
+  left: 10px;
+}
+
+.arrow.right {
+  right: 10px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .arrow {
+    display: none; /* nasconde le frecce su mobile (scorri con il dito) */
+  }
+}
+
+/* FORM CONTATTI */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 400px;
+  margin: 2rem auto;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-family: inherit;
+}
+
+.contact-form button {
+  align-self: center;
+  border: none;
+  cursor: pointer;
+}
+
+/* FOOTER */
+footer {
+  background-color: var(--scuro);
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+}
+
+footer a {
+  color: var(--azzurro);
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* --- MOBILE --- */
+@media (max-width: 768px) {
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.85);
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 100%;
+    display: none;
+    padding: 1rem 0;
+  }
+
+  nav.open ul {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .cards, .merch-grid {
+    flex-direction: column;
+  }
+}
+
+/* SEZIONE PROGETTO */
+.progetto {
+  padding: 4rem 2rem;
+  background-color: var(--chiaro);
+  display: flex;
+  justify-content: center;
+}
+
+.progetto-container {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  max-width: 1200px;
+  width: 60%;
+}
+
+.progetto-image {
+  flex: 1;
+}
+
+.progetto-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.progetto-text {
+  flex: 1;
+  text-align: left;
+}
+
+.progetto-text h2 {
+  color: var(--verde);
+  margin-bottom: 1rem;
+}
+
+.progetto-text p {
+  margin-bottom: 1rem;
+  line-height: 1.6;
+  color: var(--scuro);
+}
+
+/* --- MOBILE --- */
+@media (max-width: 768px) {
+  .progetto-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .progetto-text {
+    text-align: center;
+  }
+
+  .progetto-image {
+    width: 100%;
+  }
+}
